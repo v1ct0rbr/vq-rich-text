@@ -7,27 +7,14 @@ Editor rich text baseado em `contentEditable`, com lógica própria para:
 - vídeos embarcados do YouTube e Vimeo;
 - tabelas com cabeçalho, bordas personalizáveis, cores de células e alinhamentos.
 
-## Instalação (GitHub Packages)
-
-Este pacote é publicado no registry npm do GitHub Packages. Crie um token
-pessoal (classic) com os escopos `read:packages` e `write:packages` e exporte:
-
-```bash
-export NODE_AUTH_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
-```
-
-No projeto consumidor, adicione um `.npmrc`:
-
-```ini
-@v1ct0rbr:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-E instale:
+## Instalação
 
 ```bash
 npm install @v1ct0rbr/vq-rich-text
 ```
+
+O pacote é público no [npm](https://www.npmjs.com/package/@v1ct0rbr/vq-rich-text) —
+não precisa de token, `.npmrc` nem autenticação.
 
 ## Uso
 
@@ -41,12 +28,15 @@ import "@v1ct0rbr/vq-rich-text/styles.css"
 ## Publicação
 
 ```bash
-export NODE_AUTH_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxx
-npm version patch
-npm publish
+npm login            # conta dona do escopo @v1ct0rbr
+npm version patch    # ou minor/major
+npm publish          # publishConfig.access=public
 ```
 
 O script `prepublishOnly` gera o `dist` automaticamente antes do publish.
+O CI (`.github/workflows/publish.yml`) publica ao empurrar uma tag `v*`; para
+isso configure o secret `NPM_TOKEN` (token de automação **Granular Access
+Token** ou classic com permissão de publish) no repositório.
 
 ## Playground
 

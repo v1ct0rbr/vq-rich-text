@@ -43,7 +43,7 @@
     "url": "https://github.com/v1ct0rbr/vq-rich-text/issues"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "scripts": {
     "dev": "vite",
